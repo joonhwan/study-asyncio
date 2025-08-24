@@ -10,8 +10,8 @@ async def main():
     task = asyncio.create_task(delay(10))
  
     try:
-        await asyncio.wait_for(task, timeout=3)
-        # await asyncio.wait_for(asyncio.shield(task), 5)
+        # await asyncio.wait_for(task, timeout=3)
+        await asyncio.wait_for(asyncio.shield(task), 5)
         
         print("Done😊")
     except asyncio.TimeoutError:
